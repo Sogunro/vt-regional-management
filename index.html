@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VT Regional Management — Safe, Affordable Homes & Strong Communities</title>
+  <meta name="description" content="VT Regional Management provides safe, affordable homes, responsive repairs, and tenant support to build thriving communities." />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          maxWidth: { '7xl': '80rem' },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-slide { transition: opacity 1200ms ease-in-out; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+      <a href="#" class="flex items-center">
+        <img src="images/logo.png" alt="VT Regional Management" class="h-16 w-auto object-contain" />
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#services" class="text-[15px] font-medium text-gray-600 hover:text-emerald-700 transition-colors">Services</a>
+        <a href="#about" class="text-[15px] font-medium text-gray-600 hover:text-emerald-700 transition-colors">About</a>
+        <a href="#community" class="text-[15px] font-medium text-gray-600 hover:text-emerald-700 transition-colors">Community</a>
+        <a href="#contact" class="text-[15px] font-medium text-gray-600 hover:text-emerald-700 transition-colors">Contact</a>
+        <a href="#contact" class="inline-flex items-center px-6 py-2.5 bg-emerald-700 text-white text-sm font-semibold rounded-md hover:bg-emerald-800 transition-colors">Get Started</a>
+      </nav>
+
+      <button id="menu-toggle" class="md:hidden flex flex-col gap-[5px] p-2" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar block w-6 h-[2px] bg-gray-900 rounded transition-all"></span>
+        <span class="bar block w-6 h-[2px] bg-gray-900 rounded transition-all"></span>
+        <span class="bar block w-6 h-[2px] bg-gray-900 rounded transition-all"></span>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="hidden md:hidden bg-white border-t border-gray-200 shadow-md px-6 py-4 flex-col gap-4">
+      <a href="#services" class="block py-2 text-sm font-medium text-gray-600 hover:text-gray-900">Services</a>
+      <a href="#about" class="block py-2 text-sm font-medium text-gray-600 hover:text-gray-900">About</a>
+      <a href="#community" class="block py-2 text-sm font-medium text-gray-600 hover:text-gray-900">Community</a>
+      <a href="#contact" class="block py-2 text-sm font-medium text-gray-600 hover:text-gray-900">Contact</a>
+      <a href="#contact" class="inline-flex items-center justify-center px-5 py-2 bg-emerald-700 text-white text-sm font-medium rounded-md">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+      <div class="slide fade-slide absolute inset-0 opacity-100" data-index="0">
+        <img src="images/hero-1.png" alt="Housing community banner 1" class="w-full h-full object-cover" />
+      </div>
+      <div class="slide fade-slide absolute inset-0 opacity-0" data-index="1">
+        <img src="images/hero-2.png" alt="Housing community banner 2" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="absolute inset-0 bg-black/50 z-[1]"></div>
+
+      <div class="relative z-[2] max-w-7xl mx-auto px-6 pt-16">
+        <div class="max-w-2xl">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+            Your whole future, brought together in one home.
+          </h1>
+          <p class="text-base md:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+            We offer affordable, secure homes where people can settle in, feel supported, and truly thrive. By nurturing strong, connected communities, we&rsquo;re helping to make a lasting, positive difference.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#about" class="inline-flex items-center justify-center px-7 py-3.5 bg-emerald-700 text-white text-sm font-semibold rounded-md hover:bg-emerald-800 transition-colors">Learn More</a>
+            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 bg-transparent text-white text-sm font-semibold rounded-md border border-white hover:bg-white hover:text-gray-900 transition-colors">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="slide-indicators" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-[2]">
+        <button data-slide="0" aria-label="Slide 1" class="h-3 rounded-full border-2 border-white transition-all bg-white w-8"></button>
+        <button data-slide="1" aria-label="Slide 2" class="h-3 rounded-full border-2 border-white transition-all bg-transparent w-3"></button>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">What We Do</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Services &mdash; Building Safe &amp; Affordable Homes</h2>
+          <p class="text-gray-500 leading-relaxed">We offer safe, well-managed homes with responsive repairs and support. Our services help residents live securely and feel part of a thriving community.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <!-- Card 1 -->
+          <div class="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-emerald-200 group">
+            <div class="relative h-44 overflow-hidden">
+              <img src="images/service-housing.png" alt="Housing Management" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="w-12 h-12 -mt-12 mb-3 relative z-10 bg-white rounded-lg shadow-md p-1.5">
+                <img src="images/logo.png" alt="" class="w-full h-full object-contain" />
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">Housing Management</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Managing day-to-day operations of rental properties, including inspections and tenancy agreements.</p>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-emerald-200 group">
+            <div class="relative h-44 overflow-hidden">
+              <img src="images/service-repairs.png" alt="Repairs & Maintenance" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="w-12 h-12 -mt-12 mb-3 relative z-10 bg-white rounded-lg shadow-md p-1.5">
+                <img src="images/icon-repairs.png" alt="" class="w-full h-full object-contain" />
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">Repairs &amp; Maintenance</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Providing responsive and planned maintenance to ensure homes are safe, functional, and well-maintained.</p>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-emerald-200 group">
+            <div class="relative h-44 overflow-hidden">
+              <img src="images/service-tenant.png" alt="Tenant Support & Advice" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="w-12 h-12 -mt-12 mb-3 relative z-10 bg-white rounded-lg shadow-md p-1.5">
+                <img src="images/icon-tenant.png" alt="" class="w-full h-full object-contain" />
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">Tenant Support &amp; Advice</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Offering guidance on rent payments, benefits, financial hardship, and tenancy sustainment.</p>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-emerald-200 group">
+            <div class="relative h-44 overflow-hidden">
+              <img src="images/service-affordable.png" alt="Affordable & Supported Housing" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-6">
+              <div class="w-12 h-12 -mt-12 mb-3 relative z-10 bg-white rounded-lg shadow-md p-1.5">
+                <img src="images/icon-affordable.png" alt="" class="w-full h-full object-contain" />
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">Affordable &amp; Supported Housing</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Delivering a range of housing options including general needs and supported housing for vulnerable residents.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proud -->
+    <section id="about" class="py-20 bg-gray-900 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5">
+        <img src="images/hero-1.png" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-3">Our Impact</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">What We Are Proud Of</h2>
+          <p class="text-gray-400 leading-relaxed">Our commitment to excellence drives everything we do. Here&rsquo;s what sets us apart.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/proud-homes.png" alt="Quality Homes" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <span class="absolute top-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">01</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 border-t-0 p-6">
+              <h3 class="text-lg font-bold text-white mb-2">Quality Homes</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">We provide safe, affordable housing people are proud to live in.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/proud-community.png" alt="Stronger Communities" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <span class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">02</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 border-t-0 p-6">
+              <h3 class="text-lg font-bold text-white mb-2">Stronger Communities</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">We help create connected, supportive neighbourhoods.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/proud-service.png" alt="Reliable Service" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <span class="absolute top-4 left-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">03</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 border-t-0 p-6">
+              <h3 class="text-lg font-bold text-white mb-2">Reliable Service</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">Fast repairs and friendly support when tenants need it.</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+            <div class="relative h-48 overflow-hidden">
+              <img src="images/proud-support.png" alt="Tenant Support" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+              <span class="absolute top-4 left-4 bg-rose-500 text-white text-xs font-bold px-3 py-1 rounded-full">04</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 border-t-0 p-6">
+              <h3 class="text-lg font-bold text-white mb-2">Tenant Support</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">We offer guidance to help residents stay secure and thrive.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="rounded-xl overflow-hidden shadow-lg">
+            <img src="images/community.png" alt="Community gathering in shared outdoor space with neighbours socialising" class="w-full h-auto object-cover" />
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Our Community</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Building Thriving Communities</h2>
+            <p class="text-gray-500 leading-relaxed mb-6">Our residents are at the heart of everything we do. We create spaces where people can connect, support each other, and build lasting relationships. From community gardens to shared gathering spaces, we foster an environment where everyone belongs.</p>
+            <a href="#contact" class="inline-flex items-center px-6 py-3 bg-emerald-700 text-white text-sm font-semibold rounded-md hover:bg-emerald-800 transition-colors">Discover More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repairs -->
+    <section class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Responsive Service</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Fast, Reliable Repairs</h2>
+            <p class="text-gray-500 leading-relaxed mb-6">We understand that home maintenance is crucial. Our responsive repair service ensures that issues are addressed quickly and professionally. Our skilled technicians are committed to keeping your home safe, comfortable, and well-maintained.</p>
+            <ul class="flex flex-col gap-3 mb-6">
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                24/7 emergency support
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Qualified, professional technicians
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Transparent pricing
+              </li>
+            </ul>
+            <a href="#contact" class="inline-flex items-center px-6 py-3 bg-emerald-700 text-white text-sm font-semibold rounded-md hover:bg-emerald-800 transition-colors">Request a Repair</a>
+          </div>
+          <div class="rounded-xl overflow-hidden shadow-lg order-first lg:order-last">
+            <img src="images/repairs.png" alt="Repairman working on home boiler" class="w-full h-auto object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="rounded-xl overflow-hidden shadow-lg">
+            <img src="images/resident-support.png" alt="Resident support consultation in warm office setting" class="w-full h-auto object-cover" />
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-3">Here For You</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">We&rsquo;re Here to Support You</h2>
+            <p class="text-gray-500 leading-relaxed mb-6">Our support team is dedicated to helping residents navigate housing, finances, and community resources. We believe that strong support is the foundation of thriving communities.</p>
+            <ul class="flex flex-col gap-3 mb-6">
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Financial guidance and benefits advice
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Tenancy support and conflict resolution
+              </li>
+              <li class="flex items-center gap-3 text-sm text-gray-600">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="flex-shrink-0"><circle cx="10" cy="10" r="10" fill="#059669"/><path d="M6 10l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Community programs and activities
+              </li>
+            </ul>
+            <a href="#contact" class="inline-flex items-center px-6 py-3 bg-emerald-700 text-white text-sm font-semibold rounded-md hover:bg-emerald-800 transition-colors">Get Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative py-24 overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="images/hero-1.png" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-emerald-900/85"></div>
+      <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-[40px] font-bold text-white mb-4 leading-tight">Ready to Find Your Home?</h2>
+        <p class="text-lg text-white/80 leading-relaxed mb-8">Join our community of residents who are living in safe, affordable homes with strong support. Let&rsquo;s build your future together.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 bg-white text-emerald-800 text-sm font-semibold rounded-md hover:bg-gray-100 transition-colors">Enquire Now</a>
+          <a href="#about" class="inline-flex items-center justify-center px-7 py-3.5 bg-transparent text-white text-sm font-semibold rounded-md border border-white/50 hover:bg-white hover:text-emerald-800 transition-colors">Learn More</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gray-900 text-gray-400 pt-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+        <div>
+          <h3 class="text-white font-bold text-lg mb-3">VT Regional Management</h3>
+          <p class="text-sm leading-relaxed">Building safe, affordable homes and strong communities.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Quick Links</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#services" class="text-sm hover:text-white transition-colors">Services</a>
+            <a href="#about" class="text-sm hover:text-white transition-colors">About</a>
+            <a href="#community" class="text-sm hover:text-white transition-colors">Community</a>
+            <a href="#contact" class="text-sm hover:text-white transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Services</h4>
+          <div class="flex flex-col gap-2">
+            <a href="#services" class="text-sm hover:text-white transition-colors">Housing Management</a>
+            <a href="#services" class="text-sm hover:text-white transition-colors">Repairs &amp; Maintenance</a>
+            <a href="#services" class="text-sm hover:text-white transition-colors">Tenant Support</a>
+            <a href="#services" class="text-sm hover:text-white transition-colors">Supported Housing</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Contact Us</h4>
+          <div class="flex flex-col gap-3 text-sm">
+            <p class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+              info@vtregional.org
+            </p>
+            <p class="flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +1 (555) 123-4567
+            </p>
+            <p class="flex items-start gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 flex-shrink-0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              123 Community Lane, City, State 12345
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="py-6 text-center text-sm text-gray-600">&copy; 2026 VT Regional Management. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Header shadow on scroll
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) header.classList.add('shadow-md');
+      else header.classList.remove('shadow-md');
+    });
+
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const bars = toggle.querySelectorAll('.bar');
+    let menuOpen = false;
+    toggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      toggle.setAttribute('aria-expanded', String(menuOpen));
+      if (menuOpen) {
+        mobileNav.classList.remove('hidden');
+        mobileNav.classList.add('flex');
+        bars[0].classList.add('rotate-45', 'translate-y-[7px]');
+        bars[1].classList.add('opacity-0');
+        bars[2].classList.add('-rotate-45', '-translate-y-[7px]');
+      } else {
+        mobileNav.classList.add('hidden');
+        mobileNav.classList.remove('flex');
+        bars[0].classList.remove('rotate-45', 'translate-y-[7px]');
+        bars[1].classList.remove('opacity-0');
+        bars[2].classList.remove('-rotate-45', '-translate-y-[7px]');
+      }
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (menuOpen) toggle.click();
+    }));
+
+    // Hero slideshow
+    const slides = document.querySelectorAll('#hero .slide');
+    const indicators = document.querySelectorAll('#slide-indicators button');
+    let current = 0;
+    function goTo(i) {
+      current = i;
+      slides.forEach((s, idx) => {
+        s.classList.toggle('opacity-100', idx === current);
+        s.classList.toggle('opacity-0', idx !== current);
+      });
+      indicators.forEach((b, idx) => {
+        const active = idx === current;
+        b.classList.toggle('bg-white', active);
+        b.classList.toggle('w-8', active);
+        b.classList.toggle('bg-transparent', !active);
+        b.classList.toggle('w-3', !active);
+      });
+    }
+    indicators.forEach((btn, i) => btn.addEventListener('click', () => goTo(i)));
+    setInterval(() => goTo((current + 1) % slides.length), 5000);
+  </script>
+</body>
+</html>
